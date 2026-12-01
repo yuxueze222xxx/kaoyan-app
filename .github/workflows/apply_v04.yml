@@ -1,0 +1,38 @@
+name: apply-v04
+
+on:
+  push:
+    paths:
+      - patches/_incoming_v04.b64
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and write patches
+        run: |
+          base64 -d patches/_incoming_v04.b64 | gunzip > /tmp/v04_bundle.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          bundle = json.loads(Path('/tmp/v04_bundle.json').read_text(encoding='utf-8'))
+          for name, pairs in bundle.items():
+              Path('patches', name).write_text(json.dumps(pairs, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+          p = Path('version.json')
+          v = json.loads(p.read_text(encoding='utf-8'))
+          v['v'] = 2026120104
+          for name in bundle:
+              v['chain'].append({'v': 2026120104, 'file': 'patches/' + name})
+          p.write_text(json.dumps(v, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add patches/p1201_4_*.json version.json
+          git commit -m "chore: publish v2026.12.01.04 chapter rating patch"
+          git push
