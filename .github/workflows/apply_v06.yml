@@ -1,0 +1,61 @@
+name: apply-v06
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply_v06.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build .06 patch from verified app snapshots
+        run: |
+          set -euo pipefail
+          curl -L --retry 3 --max-time 180 -o /tmp/old.html 'https://aka.doubaocdn.com/s/m7jlwU13Ec'
+          curl -L --retry 3 --max-time 180 -o /tmp/new.html 'https://aka.doubaocdn.com/s/xc4S7E1TOf'
+          test "$(sha256sum /tmp/old.html | cut -d' ' -f1)" = '895ae2255241b920a7f086563c5b09b55609876aea13781514b6bcd1582ff53d'
+          test "$(sha256sum /tmp/new.html | cut -d' ' -f1)" = '725682a7e891c27d0822996d0ec64b6861069321e3d26f858cf0d26198e5c706'
+          python3 - <<'PY'
+          import difflib, json
+          old = open('/tmp/old.html', encoding='utf-8').read()
+          new = open('/tmp/new.html', encoding='utf-8').read()
+          ol, nl = old.splitlines(keepends=True), new.splitlines(keepends=True)
+          sm = difflib.SequenceMatcher(None, ol, nl, autojunk=False)
+          pairs = []
+          for tag, i1, i2, j1, j2 in sm.get_opcodes():
+              if tag == 'equal':
+                  continue
+              a, b = ''.join(ol[i1:i2]), ''.join(nl[j1:j2])
+              assert a and old.count(a) == 1, (tag, i1, i2, old.count(a))
+              pairs.append([a, b])
+          assert len(pairs) == 2, len(pairs)
+          text = old
+          for a, b in pairs:
+              text = text.replace(a, b, 1)
+          assert text == new
+          open('patches/p1201_6_1.json', 'w', encoding='utf-8').write(json.dumps(pairs, ensure_ascii=False, separators=(',', ':')))
+          d = json.load(open('version.json', encoding='utf-8'))
+          d['v'] = 2026120106
+          f = 'patches/p1201_6_1.json'
+          if f not in {x.get('file') for x in d['chain']}:
+              d['chain'].append({'v': 2026120106, 'file': f})
+          open('version.json', 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
+          print('patch pairs', len(pairs), 'chain', len(d['chain']))
+          PY
+      - name: Commit patch and version
+        run: |
+          set -euo pipefail
+          git config user.name 'Doubao Agent'
+          git config user.email 'agent@local'
+          rm -f .github/workflows/apply_v06.yml
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'no changes to commit'
+            exit 0
+          fi
+          git commit -m 'chore: add 2026 training and physiology records (v2026.12.01.06)'
+          git push origin HEAD:main
