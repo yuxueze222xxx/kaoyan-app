@@ -1,0 +1,50 @@
+name: apply-v05
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply_v05.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble .05 bundle from repo parts
+        run: |
+          set -euo pipefail
+          for i in 0 1 2 3; do cat "patches/v05_bundle.part${i}"; done > /tmp/v05.xz.b64
+          base64 -d /tmp/v05.xz.b64 > /tmp/v05.tar.xz
+          tar -xJf /tmp/v05.tar.xz -C patches
+          test -s patches/p1201_5_1.json
+          test -s patches/p1201_5_2.json
+          test -s patches/p1201_5_3.json
+          python3 - <<'PY'
+          import json
+          p = 'version.json'
+          d = json.load(open(p, encoding='utf-8'))
+          d['v'] = 2026120105
+          existing = {x.get('file') for x in d['chain']}
+          for i in (1, 2, 3):
+              f = f'patches/p1201_5_{i}.json'
+              if f not in existing:
+                  d['chain'].append({'v': 2026120105, 'file': f})
+          with open(p, 'w', encoding='utf-8') as fh:
+              fh.write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
+          print('version', d['v'], 'chain', len(d['chain']))
+          PY
+      - name: Commit patches and version
+        run: |
+          set -euo pipefail
+          git config user.name 'Doubao Agent'
+          git config user.email 'agent@local'
+          rm -f patches/v05_bundle.part0 patches/v05_bundle.part1 patches/v05_bundle.part2 patches/v05_bundle.part3 .github/workflows/apply_v05.yml
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'no changes to commit'
+            exit 0
+          fi
+          git commit -m 'chore: calibrate chapter ratings to 223 real exam records (v2026.12.01.05)'
+          git push origin HEAD:main
