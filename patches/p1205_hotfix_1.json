@@ -1,0 +1,1 @@
+[["</body>","<script>(function(){var _r=rate,_b=false;rate=function(g){if(_b)return;_b=true;try{_r(g);setTimeout(function(){try{window.scrollTo(0,0)}catch(e){}},0);var l=g==='again'?'忘记':(g==='good'?'记得':'简单');toast('已保存：'+l+(state.current?' · 下一题':' · 本轮完成'))}catch(e){toast('未能保存，请重试')}finally{_b=false}}})();</script></body>"]]
