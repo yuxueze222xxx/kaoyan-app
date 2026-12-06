@@ -1,17 +1,54 @@
 {
-  "v": 2026120702,
+  "v": 2026120703,
   "full": "https://4mhehbwjksczy.doubao.link/app/app_17k2v4nxx72",
   "chain": [
-    {"v": 2026120205, "file": "patches/p1205_hotfix_1.json"},
-    {"v": 2026120205, "file": "patches/p1205_version_1.json"},
-    {"v": 2026120301, "file": "patches/p1206_mirror_1.json"},
-    {"v": 2026120302, "file": "patches/p1207_full_1.json"},
-    {"v": 2026120303, "file": "patches/p1208_full_1.json"},
-    {"v": 2026120601, "file": "patches/p1209_full_1.json"},
-    {"v": 2026120602, "file": "patches/p1210_full_1.json"},
-    {"v": 2026120603, "file": "patches/p1211_full_1.json"},
-    {"v": 2026120604, "file": "patches/p1212_full_1.json"},
-    {"v": 2026120701, "file": "patches/p1214_full_1.json"},
-    {"v": 2026120702, "file": "patches/p1215_full_2.json"}
+    {
+      "v": 2026120205,
+      "file": "patches/p1205_hotfix_1.json"
+    },
+    {
+      "v": 2026120205,
+      "file": "patches/p1205_version_1.json"
+    },
+    {
+      "v": 2026120301,
+      "file": "patches/p1206_mirror_1.json"
+    },
+    {
+      "v": 2026120302,
+      "file": "patches/p1207_full_1.json"
+    },
+    {
+      "v": 2026120303,
+      "file": "patches/p1208_full_1.json"
+    },
+    {
+      "v": 2026120601,
+      "file": "patches/p1209_full_1.json"
+    },
+    {
+      "v": 2026120602,
+      "file": "patches/p1210_full_1.json"
+    },
+    {
+      "v": 2026120603,
+      "file": "patches/p1211_full_1.json"
+    },
+    {
+      "v": 2026120604,
+      "file": "patches/p1212_full_1.json"
+    },
+    {
+      "v": 2026120701,
+      "file": "patches/p1214_full_1.json"
+    },
+    {
+      "v": 2026120702,
+      "file": "patches/p1215_full_2.json"
+    },
+    {
+      "v": 2026120703,
+      "file": "patches/p1216_full_3.json"
+    }
   ]
 }
