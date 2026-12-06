@@ -1,34 +1,14 @@
 {
-  "v": 2026120602,
+  "v": 2026120603,
   "full": "https://4mhehbwjksczy.doubao.link/app/app_17k2v4nxx72",
   "chain": [
-    {
-      "v": 2026120205,
-      "file": "patches/p1205_hotfix_1.json"
-    },
-    {
-      "v": 2026120205,
-      "file": "patches/p1205_version_1.json"
-    },
-    {
-      "v": 2026120301,
-      "file": "patches/p1206_mirror_1.json"
-    },
-    {
-      "v": 2026120302,
-      "file": "patches/p1207_full_1.json"
-    },
-    {
-      "v": 2026120303,
-      "file": "patches/p1208_full_1.json"
-    },
-    {
-      "v": 2026120601,
-      "file": "patches/p1209_full_1.json"
-    },
-    {
-      "v": 2026120602,
-      "file": "patches/p1210_full_1.json"
-    }
+    {"v": 2026120205, "file": "patches/p1205_hotfix_1.json"},
+    {"v": 2026120205, "file": "patches/p1205_version_1.json"},
+    {"v": 2026120301, "file": "patches/p1206_mirror_1.json"},
+    {"v": 2026120302, "file": "patches/p1207_full_1.json"},
+    {"v": 2026120303, "file": "patches/p1208_full_1.json"},
+    {"v": 2026120601, "file": "patches/p1209_full_1.json"},
+    {"v": 2026120602, "file": "patches/p1210_full_1.json"},
+    {"v": 2026120603, "file": "patches/p1211_full_1.json"}
   ]
 }
