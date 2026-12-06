@@ -1,5 +1,5 @@
 {
-  "v": 2026120601,
+  "v": 2026120602,
   "full": "https://4mhehbwjksczy.doubao.link/app/app_17k2v4nxx72",
   "chain": [
     {
@@ -25,6 +25,10 @@
     {
       "v": 2026120601,
       "file": "patches/p1209_full_1.json"
+    },
+    {
+      "v": 2026120602,
+      "file": "patches/p1210_full_1.json"
     }
   ]
 }
