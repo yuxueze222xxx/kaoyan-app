@@ -1,5 +1,5 @@
 {
-  "v": 2026120714,
+  "v": 2026120801,
   "full": "https://4mhehbwjksczy.doubao.link/app/app_17k2v4nxx72",
   "chain": [
     {"v": 2026120205, "file": "patches/p1205_hotfix_1.json"},
@@ -20,6 +20,7 @@
     {"v": 2026120710, "file": "patches/p1220_full_7.json"},
     {"v": 2026120711, "file": "patches/p1221_full_8.json"},
     {"v": 2026120712, "file": "patches/p1222_full_9.json"},
-    {"v": 2026120714, "file": "patches/p1223_full_10.json"}
+    {"v": 2026120714, "file": "patches/p1223_full_10.json"},
+    {"v": 2026120801, "file": "patches/p1224_full_11.json"}
   ]
 }
