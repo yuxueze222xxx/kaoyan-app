@@ -1,18 +1,12 @@
-# 原文阅读器（v2026121501 起内置）
+# 原文挡板（v2026121601 起）
 
-模块位置：`index_v70.html` 内联，`<style id="dx-reader-css">` + `<script id="dx-read-data">` + `<script id="dx-reader-js">`
-源文件：`reader/reader.css`、`reader/reader.js`、`reader/reader_struct.json`（章节/题目结构）
-构建：`python3 reader/build_reader.py` 重新生成结构；`python3 reader/inject.py` 由 `index_v69.html` 生成 `index_v70.html`
+阅读器「原文」页工具栏新增「挡板」按钮：
 
-## 两种模式
-1. **原文模式（默认，纯离线）**：渲染 `window.DX_PDF_PAGES` 逐页文字（与题库同一份资料），页码 = PDF 页序号；侧栏章节 → 章首页，章节下题目 → 该题所在页并标黄。支持搜索、字号、自动合段/原文换行、←→ 翻页。
-2. **原版模式（导入一次即可）**：`＋导入 PDF` → IndexedDB(`dxreader_pdf`) → 内嵌 pdf.js 3.11.174 渲染，与原 PDF 逐页一致；有 outline 用书签目录，否则页码网格。永久离线。
+- 开启后正文按段／按行切块，整块盖上斜纹蒙版，文字不可见；
+- 点任意一块 → 揭开该段，再点 → 盖回去；
+- 顶部条提供「全部揭开 / 全部盖住」；
+- 挡板状态与每页的揭开记录写进 `localStorage['dx_reader_v1_<profileId>']`，翻页、切书、重进应用都保持；
+- 从背诵卡或侧栏题目跳转时自动揭开命中的那一段（`<mark id="rdr-mark">` 所在块），其余仍遮住；
+- 导入 PDF 的原版模式下自动隐藏该按钮。
 
-## 页码口径
-`pages.json` 下标 i = PDF 第 i+1 页；卡片 `source` 里的 `pN` = PDF 页序号。
-印刷页 + offset = PDF 页：校体 4、生理 3、训练 3。
-
-## 入口
-- 顶部导航「原文」、首页「原文阅读」按钮
-- 背诵卡教材条「翻整本原文」按钮 → `DXReader.openCard(id, sub, page)`
-- `window.DXReader.open(bookId, page, qid)` / `.go(page)`
+实现：`reader/reader.js` 中 `st.cover` + `reveal{}` + `renderPage()` 分块（`rdr-reflowed` 时按 `\n{2,}`，原文换行模式按 `\n`）；样式 `.rdr-paper.masking .rdr-blk`。
