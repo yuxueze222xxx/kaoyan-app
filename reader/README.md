@@ -41,3 +41,12 @@
   目录章节 → 本章第一题，章节下题目 → 该题；搜索、字号、自动合段、挡板、划掉全部可用并持久化。
 - 构建：`python3 reader/build_wt.py` 生成 `reader/wt_struct.json`，`inject.py` 注入 `<script id="dx-read-wt">window.DX_READ_WT=…`。
 - 唯体如要「逐页原书一模一样」，需用户用「＋导入 PDF」导入唯体 PDF 原件（走原版模式）。
+
+## 记忆上次页面 / 续看（v2026121604 起）
+
+- `reader/view_restore.js`（`inject.py` 注入为 `<script id="dx-view-restore">`，最后加载）：
+  - 包一层 `window.navigate`，每次跳转把 `{view, ts, card?, pool?}` 存 `localStorage['dx_last_view_v1']`（`library` 下处于「真题文章」时记为 `examarticles`）；
+  - 打开软件 `DOMContentLoaded + 260ms` 自动恢复：`study` 走 `startStudy(pool, cardId)` 回到同一张背诵卡；`examarticles` 走 `gotoExamArticles()`；其余 `navigate(view)`；原文页 DOM 懒创建时 90ms 后补跳一次确保高亮；
+  - 包 `window.renderStudyCard`，背诵页换卡不经过 navigate 时也补记当前卡片（裸全局 `state` 是 `let`，不能读 `window.state`）。
+- `reader/reader.js`：新增滚动位置记忆 `localStorage['dx_reader_sy_v1_<pid>'] = {book,page,y}`（滚动 450ms 防抖保存）；`show()` 末尾 `restoreScroll()` 在 380ms/800ms 两次校正滚回上次段落位置；原有 `dx_reader_v1_<pid>` 继续保存书/页/字号/挡板/划掉等。
+- 验证脚本：`reader/test_restore.py`（原文恢复含滚动、首页、背诵卡、真题文章、单词、手机端）。
